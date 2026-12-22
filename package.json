@@ -2,7 +2,11 @@
   "name": "gitnegar",
   "version": "1.0.0",
   "private": true,
-  "description": "گیت‌نگر — داشبورد فارسی و زیبا برای پایش و مدیریت مخزن‌های گیت",
+  "description": "داشبورد محلی گیت با رابط فارسی",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MohammadReza-py/gitnegar.git"
+  },
   "main": "server.js",
   "scripts": {
     "start": "node server.js --open",
