@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="گیت‌نگر؛ داشبورد فارسی و زیبا برای پایش مخزن‌های گیت">
+  <title>گیت‌نگر | داشبورد گیت</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <script src="/theme.js"></script>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="نوار کناری">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M10 7.5v17" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M10 17c0-4.6 10-3.4 10-9.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="10" cy="6.5" r="2.6" fill="currentColor"/>
+            <circle cx="10" cy="25.5" r="2.6" fill="currentColor"/>
+            <circle cx="20" cy="6.5" r="2.6" fill="currentColor"/>
+            <circle cx="10" cy="16" r="1.7" fill="currentColor" opacity=".55"/>
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <div class="brand-name">گیت‌نگر</div>
+          <div class="brand-sub" lang="en">GITNEGAR · GIT DASHBOARD</div>
+        </div>
+      </div>
+
+      <div class="side-section-head">
+        <div class="side-section-title">
+          <span>مخزن‌ها</span>
+          <span class="count-badge" id="repoCount">۰</span>
+        </div>
+        <button type="button" class="icon-btn icon-btn-accent" id="addRepoBtn" data-action="open-add-modal" title="افزودن مخزن" aria-label="افزودن مخزن">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+      </div>
+
+      <div class="repo-list" id="repoList" aria-live="polite"></div>
+
+      <div class="sidebar-foot">
+        <button type="button" class="quit-btn" id="quitBtn" data-action="quit-app" hidden>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.77.04"/></svg>
+          <span>بستن گیت‌نگر</span>
+        </button>
+        <div class="theme-switch" role="group" aria-label="انتخاب پوسته">
+          <button type="button" class="theme-option" data-set-theme="dark" aria-pressed="true">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            <span>شب</span>
+          </button>
+          <button type="button" class="theme-option" data-set-theme="light" aria-pressed="false">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.42 1.42"/></svg>
+            <span>روز</span>
+          </button>
+        </div>
+        <div class="sidebar-meta">
+          <span class="meta-dot"></span>
+          <span id="gitVersionLabel">موتور Git</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="sidebar-scrim" id="sidebarScrim" data-action="close-sidebar" aria-hidden="true"></div>
+
+    <main class="main">
+      <div class="top-progress" id="topProgress" aria-hidden="true"></div>
+      <header class="topbar">
+        <div class="topbar-start">
+          <button type="button" class="icon-btn only-mobile" id="menuBtn" data-action="open-sidebar" aria-label="باز کردن منو">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+          <nav class="crumbs" aria-label="مسیر مخزن">
+            <span class="crumb-muted">مخزن</span>
+            <span class="crumb-sep">/</span>
+            <strong class="crumb-repo" id="crumbRepo">—</strong>
+            <span class="crumb-branch" id="crumbBranch" hidden></span>
+          </nav>
+        </div>
+        <div class="topbar-actions">
+          <span class="sync-stamp" id="syncStamp">
+            <span class="pulse-dot"></span>
+            <span id="syncStampText">در حال آماده‌سازی…</span>
+          </span>
+          <label class="auto-toggle" title="هر ۱۵ ثانیه وضعیت مخزن را خودکار بازخوانی می‌کند">
+            <input type="checkbox" id="autoRefreshToggle">
+            <span class="switch" aria-hidden="true"></span>
+            <span>بروزرسانی خودکار</span>
+          </label>
+          <button type="button" class="btn btn-ghost btn-sm" id="refreshBtn" data-action="refresh" title="بازخوانی وضعیت مخزن">
+            <svg class="icon" id="refreshIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M3 21v-5h5"/></svg>
+            <span class="btn-label">بازخوانی</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="view" id="view" aria-live="polite"></div>
+    </main>
+  </div>
+
+  <div id="sheetRoot"></div>
+  <div id="modalRoot"></div>
+  <div class="toast-stack" id="toastRoot" aria-live="assertive"></div>
+
+  <script src="/core.js" defer></script>
+  <script src="/dashboard.js" defer></script>
+  <script src="/panels.js" defer></script>
+  <script src="/sheets.js" defer></script>
+  <script src="/modals.js" defer></script>
+  <script src="/app.js" defer></script>
+</body>
+</html>
